@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Redeem Bank 🏦</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b1a2e 0%, #1a2f44 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .glass-card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 56px 56px 40px 40px;
+      padding: 28px 22px 32px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #f9e05d, #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+    }
+
+    .brand-header i {
+      font-size: 2.2rem;
+      color: #fbbf24;
+      filter: drop-shadow(0 0 6px #fbbf2480);
+    }
+
+    .sub-text {
+      text-align: center;
+      color: #cfddee;
+      font-size: 0.95rem;
+      font-weight: 400;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px 14px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      margin: 6px 0 18px 0;
+      border-left: 3px solid #fbbf24;
+      border-right: 3px solid #fbbf24;
+      box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.1);
+    }
+
+    .sub-text i {
+      color: #fbbf24;
+      margin: 0 6px;
+    }
+
+    /* LIVE CODE ANIMATION */
+    .live-code-wrapper {
+      background: #0d1f2e;
+      border-radius: 80px;
+      padding: 10px 18px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+      border: 1px solid #fbbf2470;
+      box-shadow: 0 0 25px #fbbf2420, inset 0 0 12px #fbbf2410;
+    }
+
+    .live-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #f5f9ff;
+    }
+
+    .live-label i {
+      color: #ff4d4d;
+      font-size: 1.3rem;
+      animation: pulse-dot 1.2s infinite;
+    }
+
+    .live-label span {
+      background: #ff4d4d;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      box-shadow: 0 0 16px #ff4d4d99;
+    }
+
+    .code-display {
+      background: #0a1824;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      color: #fbbf24;
+      text-shadow: 0 0 18px #fbbf24aa;
+      border: 1px solid #fbbf2460;
+      min-width: 110px;
+      text-align: center;
+      animation: glitchText 2.4s infinite alternate;
+    }
+
+    @keyframes pulse-dot {
+      0% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 0.3; transform: scale(0.9); }
+    }
+
+    @keyframes glitchText {
+      0% { text-shadow: 0 0 6px #fbbf24, 0 0 12px #fbbf2480; }
+      50% { text-shadow: 0 0 18px #fbbf24, 0 0 40px #fbbf24, 0 0 80px #fbbf2440; transform: scale(1.02); }
+      100% { text-shadow: 0 0 6px #fbbf24, 0 0 12px #fbbf2480; }
+    }
+
+    /* schedule times */
+    .schedule-box {
+      background: rgba(10, 25, 40, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 16px 14px;
+      margin: 16px 0 20px;
+      border: 1px solid #b9d0e6;
+      box-shadow: inset 0 0 30px rgba(0, 20, 40, 0.6);
+    }
+
+    .schedule-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #d6e5f5;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .schedule-title i {
+      color: #fbbf24;
+    }
+
+    .time-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+    }
+
+    .time-badge {
+      background: #1d3349;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #eaf1fb;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border: 1px solid #fbbf2460;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .time-badge i {
+      margin-right: 8px;
+      color: #fbbf24;
+      font-size: 0.8rem;
+    }
+
+    /* banner ad container */
+    .ad-container {
+      background: #0c1b2b;
+      border-radius: 28px;
+      padding: 12px 6px;
+      margin: 18px 0 22px;
+      border: 1px dashed #fbbf2460;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 270px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    .ad-container iframe {
+      border-radius: 18px;
+      max-width: 100%;
+    }
+
+    /* telegram & extra */
+    .telegram-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #142b3f;
+      padding: 12px 20px 12px 24px;
+      border-radius: 80px;
+      margin: 14px 0 18px;
+      border: 1px solid #4b7a9c;
+      transition: 0.2s;
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .telegram-row a {
+      color: #d6e9ff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .telegram-row i {
+      font-size: 2rem;
+      color: #26A5E4;
+      filter: drop-shadow(0 0 8px #26A5E480);
+    }
+
+    .telegram-row .fa-chevron-right {
+      color: #fbbf24;
+      font-size: 1.2rem;
+      margin-left: auto;
+    }
+
+    .telegram-row:hover {
+      background: #1c384f;
+      border-color: #fbbf24;
+    }
+
+    /* CTA: 5 steps */
+    .cta-card {
+      background: linear-gradient(135deg, #1d3b4f, #0f2638);
+      border-radius: 80px;
+      padding: 16px 18px 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      border: 1px solid #fbbf24;
+      box-shadow: 0 0 30px #fbbf2415;
+      transition: 0.25s;
+    }
+
+    .cta-card:hover {
+      box-shadow: 0 0 40px #fbbf2430;
+      transform: scale(1.01);
+    }
+
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-left i {
+      font-size: 1.8rem;
+      color: #8bc34a;
+      filter: drop-shadow(0 0 8px #8bc34a80);
+    }
+
+    .cta-left p {
+      color: #eaf1fb;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .cta-left p small {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #b0cada;
+      display: block;
+    }
+
+    .cta-btn {
+      background: #fbbf24;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0b1a2e;
+      box-shadow: 0 8px 0 #b57c10, 0 6px 20px #fbbf2470;
+      transition: 0.08s linear;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #b57c10;
+    }
+
+    .cta-btn i {
+      font-size: 1.1rem;
+    }
+
+    /* footer note */
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      color: #9ab3d0;
+      font-size: 0.7rem;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    /* responsive */
+    @media (max-width: 420px) {
+      .glass-card { padding: 20px 14px; }
+      .brand-header h1 { font-size: 1.7rem; }
+      .code-display { font-size: 1.1rem; padding: 6px 14px; min-width: 80px; }
+      .cta-btn { padding: 10px 20px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+
+    <!-- HEADER -->
+    <div class="brand-header">
+      <i class="fas fa-university"></i>
+      <h1>WELCOME TO REDEEM BANK 🏦</h1>
+    </div>
+
+    <!-- sub text -->
+    <div class="sub-text">
+      <i class="fas fa-shield-alt"></i> 
+      Follow ads & terms · Get redeem code 
+      <i class="fas fa-gem"></i>
+    </div>
+
+    <!-- LIVE CODE + animation -->
+    <div class="live-code-wrapper">
+      <div class="live-label">
+        <i class="fas fa-circle"></i>
+        <span>LIVE</span>
+        <span style="margin-left: 6px; font-weight:300; color:#b0cfe0;">daily</span>
+      </div>
+      <div class="code-display" id="liveCodeDisplay">● ● ● ●</div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="schedule-box">
+      <div class="schedule-title">
+        <i class="fas fa-clock"></i> 
+        Daily redeem updates at 
+        <i class="fas fa-arrow-right" style="color:#fbbf24;"></i>
+      </div>
+      <div class="time-grid">
+        <span class="time-badge"><i class="fas fa-sun"></i> 5:00 AM</span>
+        <span class="time-badge"><i class="fas fa-cloud-sun"></i> 12:00 PM</span>
+        <span class="time-badge"><i class="fas fa-cloud"></i> 4:00 PM</span>
+        <span class="time-badge"><i class="fas fa-moon"></i> 10:00 PM</span>
+      </div>
+    </div>
+
+    <!-- BANNER AD (exact script) -->
+    <div class="ad-container">
+      <!-- Ad script placed inside div to keep formatting -->
+      <script>
+        atOptions = {
+          'key' : '505cb41b76804979f1fc8c0158ff03fe',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script src="https://www.highrevenueformat.com/505cb41b76804979f1fc8c0158ff03fe/invoke.js"></script>
+    </div>
+
+    <!-- TELEGRAM -->
+    <div class="telegram-row">
+      <a href="https://t.me/earnadda125" target="_blank">
+        <i class="fab fa-telegram-plane"></i> 
+        <span>Join Telegram Channel</span>
+        <i class="fas fa-chevron-right"></i>
+      </a>
+    </div>
+
+    <!-- 5 STEPS CTA -->
+    <div class="cta-card">
+      <div class="cta-left">
+        <i class="fas fa-check-circle"></i>
+        <p>
+          5 steps complete ✅ & get redeem code
+          <small>Start now</small>
+        </p>
+      </div>
+      <a href="https://ind629278-jpg.github.io/Redeem-code-bank-/" target="_blank" class="cta-btn">
+        <i class="fas fa-rocket"></i> Start now
+      </a>
+    </div>
+
+    <!-- tiny footer -->
+    <div class="footer-note">
+      <i class="fas fa-shield-alt"></i>  secure · redeem daily
+    </div>
+  </div>
+
+  <!-- animation: live code changer (every 4 sec) -->
+  <script>
+    (function() {
+      const codeDisplay = document.getElementById('liveCodeDisplay');
+      if (!codeDisplay) return;
+
+      // Array of codes (like redeem codes)
+      const codePool = [
+        '★ X7D9 ★',
+        '✧ R3F1 ✧',
+        '◆ L8K2 ◆',
+        '☆ P6M4 ☆',
+        '✦ B9T6 ✦',
+        '✪ V2E8 ✪',
+        '⬡ N5C3 ⬡',
+        '✫ G7H0 ✫'
+      ];
+
+      let index = 0;
+
+      function updateCode() {
+        const randomCode = codePool[Math.floor(Math.random() * codePool.length)];
+        codeDisplay.textContent = randomCode;
+        // add a tiny glitch effect
+        codeDisplay.style.transform = 'scale(0.96)';
+        setTimeout(() => {
+          codeDisplay.style.transform = 'scale(1)';
+        }, 80);
+      }
+
+      // update every 3.5 seconds
+      setInterval(updateCode, 3800);
+      // initial random
+      updateCode();
+
+      // extra: pulse on live label
+      const liveDot = document.querySelector('.live-label i');
+      if (liveDot) {
+        setInterval(() => {
+          liveDot.style.color = liveDot.style.color === '#ff4d4d' ? '#ff8888' : '#ff4d4d';
+        }, 600);
+      }
+    })();
+  </script>
+</body>
+</html>
